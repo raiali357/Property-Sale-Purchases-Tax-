@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pakistan Property Tax Calculator 2026 | Rai Ali</title>
+    <meta
+      name="description"
+      content="Pakistan property sale and purchase tax calculator for Tax Year 2026."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel" aria-labelledby="page-title">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Pakistan Immovable Property Tax</p>
+            <h1 id="page-title">Property Sale & Purchase Tax Calculator 2026</h1>
+            <p>
+              Estimate advance tax on sale or purchase of immovable property for
+              Tax Year 2026 under sections 236C and 236K.
+            </p>
+            <div class="chips" aria-label="Calculator coverage">
+              <span>Seller 236C</span>
+              <span>Buyer 236K</span>
+              <span>Capital gain estimate</span>
+            </div>
+          </div>
+
+          <aside class="year-card" aria-label="Tax year">
+            <span>Tax Year</span>
+            <strong>2026</strong>
+            <small>Updated Finance Act 2025 rates</small>
+          </aside>
+        </header>
+
+        <form class="calculator-form" id="propertyForm">
+          <div class="form-grid">
+            <label>
+              <span>Transaction type</span>
+              <select id="transactionType">
+                <option value="both">Sale and purchase</option>
+                <option value="sale">Sale only</option>
+                <option value="purchase">Purchase only</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Property value / consideration</span>
+              <input
+                id="propertyValue"
+                type="number"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="e.g. 25000000"
+                autocomplete="off"
+              >
+            </label>
+
+            <label>
+              <span>Seller status for 236C</span>
+              <select id="sellerStatus">
+                <option value="active">Active ATL filer</option>
+                <option value="late">Late filer</option>
+                <option value="notAtl">Not appearing in ATL</option>
+                <option value="nonFiler">Non-filer other than NRP</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Buyer status for 236K</span>
+              <select id="buyerStatus">
+                <option value="active">Active ATL filer</option>
+                <option value="late">Late filer</option>
+                <option value="notAtl">Not appearing in ATL</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Purchase cost for capital gain</span>
+              <input
+                id="purchaseCost"
+                type="number"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="Optional"
+                autocomplete="off"
+              >
+            </label>
+
+            <label>
+              <span>Property category</span>
+              <select id="propertyCategory">
+                <option value="plot">Open plot</option>
+                <option value="constructed">Constructed property</option>
+                <option value="flat">Flat</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Acquisition period</span>
+              <select id="acquisitionPeriod">
+                <option value="after2024">Acquired on or after 01 July 2024</option>
+                <option value="before2024">Acquired on or before 30 June 2024</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Holding period</span>
+              <select id="holdingPeriod">
+                <option value="0">Up to 1 year</option>
+                <option value="1">More than 1 year up to 2 years</option>
+                <option value="2">More than 2 years up to 3 years</option>
+                <option value="3">More than 3 years up to 4 years</option>
+                <option value="4">More than 4 years up to 5 years</option>
+                <option value="5">More than 5 years up to 6 years</option>
+                <option value="6">More than 6 years</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" type="submit">Calculate</button>
+            <button class="secondary-button" type="button" id="resetButton">Reset</button>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="results-title">
+          <h2 id="results-title">Estimated Tax</h2>
+          <div class="result-grid">
+            <article class="result-card green">
+              <span>Seller advance tax u/s 236C</span>
+              <strong id="sellerTax">Rs. 0</strong>
+              <small id="sellerRate">Rate: 0%</small>
+            </article>
+
+            <article class="result-card blue">
+              <span>Buyer advance tax u/s 236K</span>
+              <strong id="buyerTax">Rs. 0</strong>
+              <small id="buyerRate">Rate: 0%</small>
+            </article>
+
+            <article class="result-card coral">
+              <span>Total advance tax</span>
+              <strong id="totalAdvanceTax">Rs. 0</strong>
+              <small>Excluding provincial levies</small>
+            </article>
+
+            <article class="result-card amber">
+              <span>Capital gain tax estimate</span>
+              <strong id="capitalGainTax">Rs. 0</strong>
+              <small id="capitalGainRate">Enter purchase cost to estimate</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="rate-section" aria-labelledby="rates-title">
+          <h2 id="rates-title">Tax Year 2026 Rate Tables</h2>
+          <div class="tables">
+            <div class="table-card">
+              <h3>Sale / transfer of immovable property u/s 236C</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Gross consideration</th>
+                    <th>ATL filer</th>
+                    <th>Late filer</th>
+                    <th>Not ATL</th>
+                    <th>Non-filer other than NRP</th>
+                  </tr>
+                </thead>
+                <tbody id="sellerRateTable"></tbody>
+              </table>
+            </div>
+
+            <div class="table-card">
+              <h3>Purchase of immovable property u/s 236K</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fair market value</th>
+                    <th>ATL filer</th>
+                    <th>Late filer</th>
+                    <th>Not ATL</th>
+                  </tr>
+                </thead>
+                <tbody id="buyerRateTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="notes" aria-label="Important notes">
+          <p>
+            Source basis: ICMA International Tax Rate Card for Tax Year 2025-26,
+            prepared in light of Finance Act 2025. Updated federal rates used:
+            236C sale/transfer ranges from 4.5% to 5.5% for ATL filers and 236K
+            purchase ranges from 1.5% to 2.5% for ATL filers.
+          </p>
+          <p>
+            Stamp duty, CVT, registration fee, town or society charges, provincial
+            property taxes, exemptions and special cases are not included.
+          </p>
+        </section>
+
+        <footer>Developed by Rai Ali</footer>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
